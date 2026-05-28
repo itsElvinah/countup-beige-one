@@ -1,0 +1,129 @@
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CountUp</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family:  "Dancing Script", cursive;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(182, 158, 115, 0.815);
+    background-image: url(fl.jpg);
+    border: 5px solid #705041;
+    backdrop-filter: blur(10px);
+    position: relative;
+    min-width: 300px;
+}
+
+/* TITRE */
+#title {
+    font-size: 24px;
+    font-weight: bold;
+    outline: none;
+}
+
+/* TIMER */
+#counter {
+    font-size: 28px;
+    margin-top: 15px;
+}
+
+/* OPTIONS (cachées par défaut) */
+.settings {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    opacity: 0;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.container:hover .settings {
+    opacity: 1;
+}
+
+/* INPUT STYLE */
+.settings input {
+    padding: 5px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- OPTIONS -->
+    <div class="settings">
+        <input type="text" id="titleInput" placeholder="Modifier titre">
+        <input type="datetime-local" id="dateInput">
+    </div>
+
+
+    <!-- COMPTEUR -->
+    <div id="counter">0s</div>
+
+        <!-- TITRE -->
+    <div id="title" contenteditable="true">title</div>
+
+
+</div>
+
+<script>
+let startDate = new Date();
+
+const counter = document.getElementById("counter");
+const title = document.getElementById("title");
+const titleInput = document.getElementById("titleInput");
+const dateInput = document.getElementById("dateInput");
+
+/* UPDATE TITLE EN TEMPS RÉEL */
+titleInput.addEventListener("input", () => {
+    title.innerText = titleInput.value || "Mon CountUp";
+});
+
+/* CHANGE DATE */
+dateInput.addEventListener("change", () => {
+    startDate = new Date(dateInput.value);
+});
+
+/* COUNTUP */
+function updateCounter() {
+    const now = new Date();
+    let diff = Math.floor((now - startDate) / 1000);
+
+    if (diff < 0) diff = 0;
+
+    const days = Math.floor(diff / (3600 * 24));
+    const hours = Math.floor((diff % (3600 * 24)) / 3600);
+    const minutes = Math.floor((diff % 3600) / 60);
+    const seconds = diff % 60;
+
+    counter.innerText = 
+        `${days}D ${hours}h ${minutes}min ${seconds}s`;
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+</script>
+
+</body>
+</html>
